@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUT BROOO Golf Trip Survey</title>
+<meta name="claude:search" content="A bold, mobile-friendly survey for the BUT BROOO golf league trip. Three sections: trip type, logistics, and costs, with a review page and a submit button that opens a text message with the answers. Styled like a sports-league badge in gold, black and white.">
+<style>
+:root{--bg:#fff;--fg:#000;--gold:#f9b233;--line:#000;--mut:#555;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;--gold:#fbb425;--line:#fff;--mut:#bbb;--card:#000}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff;--gold:#fbb425;--line:#fff;--mut:#bbb;--card:#000}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 Arial,Helvetica,sans-serif}
+#wrap{max-width:480px;margin:0 auto;padding:14px}
+h1,h2,h3,.hd,button.btn,.tab{font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header img{width:48px;height:48px}
+header .hd{font-size:15px;line-height:1.1;flex:1}
+#ctr{font-size:12px;font-weight:bold;text-align:right;max-width:130px}
+#tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{flex:1;border:3px solid var(--line);background:var(--card);color:var(--fg);padding:6px 2px;font-size:10px;line-height:1.2;cursor:pointer}
+.tab.on{background:var(--gold);color:#000;box-shadow:3px 3px 0 var(--line)}
+#bar{height:10px;border:3px solid var(--line);margin-bottom:16px}
+#bar i{display:block;height:100%;background:var(--gold);width:0}
+.card{border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);background:var(--card);padding:18px;margin:0 6px 10px 0}
+h2{font-size:21px;margin:0 0 6px;line-height:1.15}
+h3{font-size:15px;margin:18px 0 6px}
+.hint{color:var(--mut);margin:0 0 14px;font-size:14px}
+.opt{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);background:var(--card);color:var(--fg);padding:11px 12px;margin:0 0 10px;font:inherit;cursor:pointer}
+.opt b{display:block}.opt small{display:block;color:var(--mut);font-size:13px}
+.opt .tx{flex:1}.opt .ck{display:none;font-weight:bold}
+.opt.sel{background:var(--gold);color:#000}.opt.sel small{color:#000}.opt.sel .ck{display:block}
+.opt.other{border-style:dashed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.grid .opt{justify-content:center;margin:0;padding:12px 4px;text-align:center}
+.mh{font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;margin:14px 0 8px;font-size:14px}
+input[type=text],textarea{width:100%;border:3px solid var(--line);background:var(--card);color:var(--fg);padding:11px;font:inherit;margin:0 0 12px;border-radius:0}
+textarea{min-height:110px}
+button.btn{display:block;width:100%;background:var(--gold);color:#000;border:3px solid var(--line);padding:13px;font-size:15px;cursor:pointer;margin-top:6px}
+button.btn:disabled{opacity:.4;cursor:not-allowed}
+button.btn.ghost{background:var(--card);color:var(--fg)}
+.lnk{background:none;border:0;color:var(--fg);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;display:inline-block}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:2px solid var(--line);padding:9px 0}
+.row div{flex:1;min-width:0;overflow-wrap:anywhere}.row small{color:var(--mut);display:block}
+.row .btn{width:auto;padding:6px 10px;font-size:11px;margin:0}
+.msg{font-weight:bold;margin:0 0 10px}
+.big{font-size:48px;text-align:center}
+ol{padding-left:20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header><img src="data:image/jpeg;base64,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" alt="BUT BROOO golf league logo"><div class="hd">BUT BROOO. GOLF</div><div id="ctr"></div></header>
+<div id="tabs"></div>
+<div id="bar"><i></i></div>
+<div id="app"></div>
+</div>
+<script>
+var S=["Trip Type","Logistics","Costs"];
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MF=["January","February","March","April","May","June"];
+var WK=[];
+(function(){var d=new Date(2027,0,1),end=new Date(2027,5,30);while(d<=end){var s=new Date(d);s.setDate(s.getDate()+2);WK.push({m:d.getMonth(),l:"Fri "+MO[d.getMonth()]+" "+d.getDate()+" – Sun "+MO[s.getMonth()]+" "+s.getDate()});d=new Date(d);d.setDate(d.getDate()+7)}})();
+var Q=[
+{id:"name",s:0,t:"text",q:"What’s your first name?",h:"So we know who’s who.",ph:"e.g. Mike."},
+{id:"home",s:0,t:"multi",q:"Where are you coming from?",h:"Pick every one that fits.",o:[["South Florida"],["New York area"],["Somewhere else"]],x:"e.g. Chicago, Atlanta, Boston..."},
+{id:"travel",s:0,t:"multi",q:"How far are you willing to travel?",h:"Pick every range that works.",o:[["Drive or short flight","Within a couple of hours of home."],["East Coast states","Anywhere from Florida up to New England."],["Anywhere in the US","Open to flying across the country."]],x:"e.g. Only flights under 3 hours."},
+{id:"states",s:0,t:"multi",opt:1,q:"Any states you’d love to go to?",h:"Pick as many as you like, or skip.",o:["Florida","South Carolina","North Carolina","Georgia","Virginia","Maryland","Tennessee","Alabama"].map(function(a){return[a]}),x:"Another state or region you’d like."},
+{id:"style",s:0,t:"multi",q:"What’s your golf vibe?",h:"Pick every one that fits.",o:[["Competitive","Playing for bets and pride."],["Relaxed","Mostly for fun and good company."],["A mix","Depends on the course."]],x:"e.g. Bragging rights on the first tee only."},
+{id:"ryder",s:0,t:"single",q:"Are you in for a Ryder Cup-style event?",h:"Teams, points, and a trophy for the whole trip. Think of it as the league’s version of the Ryder Cup.",o:[["Yes, let’s do it","Teams, points, and bragging rights on the line."],["Maybe, depends on the format","Show me the setup first."],["No, just golf with the guys","Friendly rounds, no team scoring."]],x:"e.g. Teams, but no points."},
+{id:"commit",s:0,t:"single",q:"Would you commit to the whole event?",h:"A Ryder Cup-style event needs everyone for the full run, so no bailing early or missing rounds.",o:[["Yes, the whole time","I’ll be there for every round."],["Most of it","I can make most rounds but might miss one."],["Only certain days","I can only commit to part of the trip."]],x:"e.g. I can do all rounds except Sunday morning."},
+{id:"priorities",s:0,t:"multi",max:3,q:"What matters most to you?",h:"Pick up to 3.",o:["Iconic, bucket-list courses","Resort amenities (pool, spa, dining)","Staying together in one place","Keeping costs low","Beach or scenery","Great food and bars at night","Flexible tee times","Playing a new state"].map(function(a){return[a]}),x:"Something else that matters."},
+{id:"rounds",s:0,t:"single",q:"How many rounds should we play total?",h:"Our current plan is 3 rounds: 1 on Friday and 2 on Saturday.",o:[["3 rounds","Friday 1, Saturday 2. The plan so far."],["4 rounds","One more round, maybe Sunday morning."],["5 rounds","A full golf weekend. Lots of golf."]],x:"Enter a number of rounds."},
+{id:"golf_days",s:0,t:"multi",q:"Which days should we golf?",h:"Pick every day you’d be up for a round.",o:["Thursday","Friday","Saturday","Sunday"].map(function(a){return[a]}),x:"e.g. Friday twilight round."},
+{id:"doubleheader",s:0,t:"single",q:"Are you up for 2 rounds on Saturday?",h:"A doubleheader means playing two rounds in one day.",o:[["Yes, bring it on","Two rounds on Saturday is great."],["Only on shorter courses","Depends on the course and the walk."],["No, one round a day","Keep the pace relaxed."]],x:"Anything else about Saturday golf."},
+{id:"courses",s:0,t:"textarea",q:"Any courses you’d love to play?",h:"Dream courses, must-plays, anything you’ve heard about.",ph:"e.g. Pinehurst No. 2, Kiawah Ocean Course..."},
+{id:"length",s:1,t:"multi",q:"How many nights could you do?",h:"Pick every length that works.",o:[["2 nights (Fri–Sun)","Shortest trip. Mostly golf, quick in and out."],["3 nights (Thu–Sun)","Adds a Thursday arrival for guys flying in early."],["4+ nights","More time for golf, or a longer trip."]],x:"e.g. 5 nights, or a custom length."},
+{id:"arrive",s:1,t:"days",q:"Which days could you arrive?",h:"Tap every day that works for you. Wed to Mon? Tap Wed, Thu, Fri, Sat, Sun, and Mon.",x:"Anything else about arrival (e.g. late Friday only)."},
+{id:"leave",s:1,t:"days",q:"Which days could you leave?",h:"Tap every day that works.",x:"Anything else about leaving (e.g. after a 9am flight)."},
+{id:"weekends",s:1,t:"weekends",q:"Which weekends could you make it?",h:"Tap every weekend that could work.",x:"Dates that aren’t listed, or other weekends."},
+{id:"lodging",s:1,t:"multi",q:"What kind of lodging do you like?",h:"Pick every option you’d consider. Not sure? Read the descriptions.",o:[["Hotel","Standard hotel rooms, usually 2 guys to a room. Easy to book, and hotels often hold a block of rooms for groups."],["Airbnb / vacation rental","A whole house or condo for the group. Usually the cheapest per person for 8 to 10 guys, with a kitchen and shared space."],["Stay and play (golf resort package)","Lodging bundled with tee times at the resort. The easiest planning option, often with the best rate for multiple rounds."],["Golf villas or cottages","Multi-bedroom villas on a golf property. Great for groups, and usually the most comfortable option. Often pricier."]],x:"Something else (e.g. camping, a rental with a pool)."},
+{id:"sleep",s:1,t:"single",q:"How do you want to sleep?",h:"Think about what’s most comfortable.",o:[["My own room","Private room, no roommate."],["Share a room","Two guys per room to save money."],["Whole house, sharing is fine","Shared house with bedrooms and beds spread out."],["No preference","Whatever keeps the trip affordable."]],x:"e.g. Need a separate bed for a bad back."},
+{id:"lodging_budget",s:2,t:"single",q:"Nightly lodging budget?",h:"Per person, per night. Examples show the total for 2 and 3 nights.",o:[["Under $150","2 nights ≈ $250 total · 3 nights ≈ $375 total"],["$150–$250","2 nights ≈ $400 total · 3 nights ≈ $600 total"],["$250–$400","2 nights ≈ $650 total · 3 nights ≈ $975 total"],["$400+","2 nights ≈ $900 total · 3 nights ≈ $1,350 total"]],x:"Enter a custom amount per night."},
+{id:"golf_budget",s:2,t:"single",q:"Budget for each round of golf?",h:"Per person, per round. Examples show the total for 3 and 4 rounds.",o:[["Under $75","3 rounds ≈ $180 · 4 rounds ≈ $240"],["$75–$150","3 rounds ≈ $330 · 4 rounds ≈ $440"],["$150–$300","3 rounds ≈ $675 · 4 rounds ≈ $900"],["$300+","3 rounds ≈ $1,050 · 4 rounds ≈ $1,400","Good for bucket-list courses like the Ocean Course."]],x:"Enter a custom amount per round."},
+{id:"total",s:2,t:"single",q:"Max all-in cost you’d be comfortable with?",h:"Everything included: lodging, golf, food, and travel. Per person.",o:[["Under $800","Budget trip: a 2-night stay with budget lodging and 2 or 3 rounds."],["$800–$1,200","Mid-range: a 2-night stay with decent lodging and 3 rounds."],["$1,200–$1,800","Comfortable: a 3-night stay with good lodging and 3 to 4 rounds."],["$1,800+","Premium: a 3-night stay at a top resort with 4 or more rounds."]],x:"Enter a custom total."},
+{id:"dealbreakers",s:2,t:"textarea",q:"Anything that would make you say no?",h:"Dealbreakers, conflicts, or things to avoid.",ph:"e.g. Can’t do a Thursday arrival..."},
+{id:"notes",s:2,t:"textarea",q:"Anything else we should know?",h:"Ideas, questions, or hot takes.",ph:"Anything at all."}
+];
+var N=Q.length,A={},i=-1,fromRev=false,maxMsg=false,name_="";
+Q.forEach(function(q){A[q.id]={sel:[],other:"",on:false,txt:""}});
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function isChoice(q){return q.t!="text"&&q.t!="textarea"}
+function opts(q){return q.t=="days"?DAYS.map(function(d){return[d]}):q.t=="weekends"?WK.map(function(w){return[w.l]}):q.o}
+function otherOk(a){return a.on&&a.other.trim().length>=2}
+function answered(q){var a=A[q.id];if(q.t=="text")return a.txt.trim().length>0;if(q.t=="textarea")return true;return a.sel.length>0||otherOk(a)}
+function valid(q){var a=A[q.id];if(q.t=="text")return a.txt.trim().length>0;if(q.t=="textarea")return true;if(a.on&&!otherOk(a))return false;return q.opt||answered(q)}
+function secDone(s){return Q.every(function(q){return q.s!=s||q.opt||q.t=="textarea"||answered(q)})}
+function vals(q){var a=A[q.id];if(q.t=="text")return[a.txt.trim()];if(q.t=="textarea")return a.txt.trim()?[a.txt.trim()]:[];var v=a.sel.slice();if(otherOk(a))v.push("Other: "+a.other.trim());return v}
+function cell(q){return vals(q).join("; ").replace(/\||\r?\n/g," / ")}
+function go(n,rev){i=n;fromRev=!!rev;maxMsg=false;render();window.scrollTo(0,0)}
+function next(){if(fromRev)return go(N,false);go(i+1<N?i+1:N,false)}
+function optBtn(q,o,idx,cls){var on=A[q.id].sel.indexOf(o[0])>-1;return'<button class="opt '+(on?"sel ":"")+(cls||"")+'" data-a="opt" data-o="'+idx+'"><span class="tx"><b>'+esc(o[0])+'</b>'+(o[1]?'<small>'+esc(o[1])+'</small>':'')+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span><span class="ck">✓</span></button>'}
+function render(){
+ var app=$("#app"),h="";
+ $("#tabs").style.display=(i<0||i>N)?"none":"flex";
+ $("#bar").style.display=(i<0||i>N)?"none":"block";
+ var sec=i>=0&&i<N?Q[i].s:(i==N?-1:-1);
+ $("#ctr").textContent=i<0||i>N?"":i==N?"Review":(i+1)+" / "+N+" · "+S[sec];
+ $("#tabs").innerHTML=S.map(function(s,k){return'<button class="tab'+(k==sec?" on":"")+'" data-a="tab" data-s="'+k+'">Step '+(k+1)+" "+s+(secDone(k)?" ✓":"")+'</button>'}).join("");
+ $("#bar i").style.width=Math.min(100,Math.max(0,i/N*100))+"%";
+ if(i<0){
+  h='<div class="card"><div class="big">⛳</div><h2>Plan the next BUT BROOO trip</h2><p>This survey has three sections: trip type, logistics, and costs. It takes a few minutes. Every question has a “Something else” option if our choices don’t fit.</p><ol><li>Step 1: Trip Type</li><li>Step 2: Logistics</li><li>Step 3: Costs</li><li>Review and submit</li></ol><button class="btn" data-a="start">Let’s go</button></div>';
+ }else if(i<N){
+  var q=Q[i],a=A[q.id];
+  h='<div class="card"><h2>'+esc(q.q)+'</h2><p class="hint">'+esc(q.h)+'</p>';
+  if(q.t=="text")h+='<input type="text" id="inp" autocomplete="given-name" placeholder="'+esc(q.ph)+'" value="'+esc(a.txt)+'"><button class="btn" id="nx" data-a="next"'+(valid(q)?"":" disabled")+'>Next</button>';
+  else if(q.t=="textarea")h+='<textarea id="inp" placeholder="'+esc(q.ph)+'">'+esc(a.txt)+'</textarea><button class="btn" data-a="next">Next</button><button class="lnk" data-a="skip">Skip this one</button>';
+  else{
+   var os=opts(q);
+   if(q.t=="days"){h+='<div class="grid">'+os.map(function(o,k){return optBtn(q,o,k)}).join("")+'</div>'}
+   else if(q.t=="weekends"){var m=-1;os.forEach(function(o,k){if(WK[k].m!=m){m=WK[k].m;h+='<div class="mh">'+MF[m]+' 2027</div>'}h+=optBtn(q,o,k)})}
+   else h+=os.map(function(o,k){return optBtn(q,o,k)}).join("");
+   h+='<button class="opt other'+(a.on?" sel":"")+'" data-a="other"><span class="tx"><b>✏️ Something else</b><small>Type in your own answer.</small></span><span class="ck">✓</span></button>';
+   if(a.on)h+='<input type="text" id="inp" placeholder="'+esc(q.x)+'" value="'+esc(a.other)+'">';
+   if(maxMsg)h+='<p class="msg">That’s the max. Tap one to swap it out.</p>';
+   if(q.t!="single"||a.on)h+='<button class="btn" id="nx" data-a="next"'+(valid(q)?"":" disabled")+'>Next</button>';
+   if(q.opt&&q.t!="single")h+='<button class="lnk" data-a="skip">Skip this one</button>';
+  }
+  if(i>0)h+='<div><button class="lnk" data-a="back">← Back</button></div>';
+  h+='</div>';
+ }else if(i==N){
+  h='<div class="card"><h2>Almost done, '+esc(A.name.txt.trim())+'!</h2><p class="hint">Look everything over. Tap Edit on anything you want to change. When you’re happy, tap Submit. It opens a text message to the organizer with your answers ready to send.</p>';
+  S.forEach(function(s,k){h+='<h3>'+s+'</h3>';Q.forEach(function(q,n){if(q.s!=k)return;var v=vals(q).join(", ");h+='<div class="row"><div><small>'+esc(q.q)+'</small>'+(v?esc(v):'<small>Skipped</small>')+'</div><button class="btn" data-a="edit" data-i="'+n+'">Edit</button></div>'});});
+  h+='<button class="btn ghost" style="margin-top:16px" data-a="restart">Back to edit answers</button><button class="btn" data-a="submit">Submit</button></div>';
+ }else{
+  h='<div class="card"><div class="big">⛳</div><h2>Thanks, '+esc(name_)+'!</h2><p>Your message is ready in Messages. Tap Send to finish. You can close this page after that.</p></div>';
+ }
+ app.innerHTML=h;
+ var inp=$("#inp");
+ if(inp&&i>=0&&i<N){var q2=Q[i];inp.addEventListener("input",function(){var a=A[q2.id];if(q2.t=="text"||q2.t=="textarea")a.txt=inp.value;else a.other=inp.value;var nx=$("#nx");if(nx)nx.disabled=!valid(q2)});if(A[q2.id].on&&isChoice(q2)&&!A[q2.id].other)inp.focus()}
+}
+$("#app").addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;var act=b.dataset.a,q=i>=0&&i<N?Q[i]:null,a=q?A[q.id]:null;
+ if(act=="start")go(0);
+ else if(act=="next"){if(valid(q))next()}
+ else if(act=="skip"){if(q.t=="textarea")a.txt="";else{a.sel=[];a.on=false;a.other=""}next()}
+ else if(act=="back")go(fromRev?N:i-1,false);
+ else if(act=="edit")go(+b.dataset.i,true);
+ else if(act=="restart")go(0);
+ else if(act=="opt"){
+  var o=opts(q)[+b.dataset.o][0],k=a.sel.indexOf(o);maxMsg=false;
+  if(q.t=="single"){a.sel=[o];a.on=false;a.other="";next();return}
+  if(k>-1)a.sel.splice(k,1);else{if(q.max&&a.sel.length+(a.on?1:0)>=q.max){maxMsg=true;render();return}a.sel.push(o)}
+  render();
+ }
+ else if(act=="other"){
+  maxMsg=false;
+  if(q.t=="single"){a.on=true;a.sel=[]}
+  else if(a.on){a.on=false;a.other=""}
+  else{if(q.max&&a.sel.length>=q.max){maxMsg=true;render();return}a.on=true}
+  render();
+ }
+ else if(act=="submit"){
+  name_=A.name.txt.trim();
+  var body=Q.map(function(q){return q.id}).join("|")+"\n"+Q.map(cell).join("|");
+  i=N+1;render();
+  location.href="sms:+19548298186&body="+encodeURIComponent(body);
+ }
+});
+$("#tabs").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;if(!A.name.txt.trim())return;var s=+b.dataset.s;go(Q.findIndex(function(q){return q.s==s}),false)});
+render();
+</script>
+</body>
+</html>
