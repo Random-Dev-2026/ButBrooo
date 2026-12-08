@@ -89,6 +89,7 @@ var Q=[
 {id:"dealbreakers",s:2,t:"textarea",q:"Anything that would make you say no?",h:"Dealbreakers, conflicts, or things to avoid.",ph:"e.g. Can’t do a Thursday arrival..."},
 {id:"notes",s:2,t:"textarea",q:"Anything else we should know?",h:"Ideas, questions, or hot takes.",ph:"Anything at all."}
 ];
+var SHEET="https://script.google.com/macros/s/AKfycbzJoSAbYhpscOiuBmv8qoeadXU7XixvCGREBH6sM1chObBCSaDjMG4qahpXJhhd5kXD/exec",sent=true;
 var N=Q.length,A={},i=-1,fromRev=false,maxMsg=false,name_="";
 Q.forEach(function(q){A[q.id]={sel:[],other:"",on:false,txt:""}});
 function $(s){return document.querySelector(s)}
@@ -133,11 +134,11 @@ function render(){
   if(i>0)h+='<div><button class="lnk" data-a="back">← Back</button></div>';
   h+='</div>';
  }else if(i==N){
-  h='<div class="card"><h2>Almost done, '+esc(A.name.txt.trim())+'!</h2><p class="hint">Look everything over. Tap Edit on anything you want to change. When you’re happy, tap Submit. It opens a text message to the organizer with your answers ready to send.</p>';
+  h='<div class="card"><h2>Almost done, '+esc(A.name.txt.trim())+'!</h2><p class="hint">Look everything over. Tap Edit on anything you want to change. When you’re happy, tap Submit to send your answers to the organizer.</p>';
   S.forEach(function(s,k){h+='<h3>'+s+'</h3>';Q.forEach(function(q,n){if(q.s!=k)return;var v=vals(q).join(", ");h+='<div class="row"><div><small>'+esc(q.q)+'</small>'+(v?esc(v):'<small>Skipped</small>')+'</div><button class="btn" data-a="edit" data-i="'+n+'">Edit</button></div>'});});
   h+='<button class="btn ghost" style="margin-top:16px" data-a="restart">Back to edit answers</button><button class="btn" data-a="submit">Submit</button></div>';
  }else{
-  h='<div class="card"><div class="big">⛳</div><h2>Thanks, '+esc(name_)+'!</h2><p>Your message is ready in Messages. Tap Send to finish. You can close this page after that.</p></div>';
+  h='<div class="card"><div class="big">⛳</div><h2>Thanks, '+esc(name_)+'!</h2>'+(sent?'<p>Your answers were submitted. You can close this page now.</p>':'<p>Your message is ready in Messages. Tap Send to finish. You can close this page after that.</p>')+'</div>';
  }
  app.innerHTML=h;
  var inp=$("#inp");
@@ -166,9 +167,11 @@ $("#app").addEventListener("click",function(e){
  }
  else if(act=="submit"){
   name_=A.name.txt.trim();
-  var body=Q.map(function(q){return q.id}).join("|")+"\n"+Q.map(cell).join("|");
-  i=N+1;render();
-  location.href="sms:+19548298186&body="+encodeURIComponent(body);
+  var hd=Q.map(function(q){return q.id}),row=Q.map(cell);
+  b.disabled=true;b.textContent="Sending...";
+  fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({headers:hd,row:row})})
+  .then(function(){sent=true;i=N+1;render();window.scrollTo(0,0)})
+  .catch(function(){sent=false;i=N+1;render();location.href="sms:+19548298186&body="+encodeURIComponent(hd.join("|")+"\n"+row.join("|"))});
  }
 });
 $("#tabs").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;if(!A.name.txt.trim())return;var s=+b.dataset.s;go(Q.findIndex(function(q){return q.s==s}),false)});
