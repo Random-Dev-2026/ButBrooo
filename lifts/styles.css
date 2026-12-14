@@ -61,7 +61,7 @@ h1,h2,p{margin:0}
 
 /* forms */
 .field label,.field .lab{display:block;margin-bottom:10px}
-input[type=text],input[type=number],input[type=url]{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:0 16px;font-weight:500}
+input[type=text],input[type=number],input[type=url],input[type=password]{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:0 16px;font-weight:500}
 input::placeholder{color:#7C838B}
 .hint{margin-top:8px;font-size:13px;color:var(--mu)}
 .err{margin-top:8px;font-size:14px;color:var(--coral);font-weight:500}
@@ -108,6 +108,19 @@ a.rowi:hover{background:var(--s2)}
 .panel h2{font-family:var(--head);font-size:22px}
 .panel .row{display:flex;gap:10px}
 .panel p{color:var(--mu);font-size:14px}
+
+/* music row is a link */
+a.music{color:inherit}
+a.music:hover{background:var(--line)}
+.music .go{flex:none;font-size:12px;font-weight:700;color:var(--ink);background:var(--lime);border-radius:999px;padding:6px 12px}
+.hd-r{display:flex;align-items:center;gap:8px}
+.nowset{display:flex;align-items:baseline;gap:10px;background:var(--s2);border-radius:12px;padding:8px 12px}
+.nowset b{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip[aria-pressed=true]{background:#1C2410;color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.stepper{display:flex;gap:8px}
+.stepper button{width:56px;height:56px;flex:none;border-radius:14px;border:1px solid var(--line2);background:var(--s2);font-size:26px;line-height:1;cursor:pointer}
+.stepper input{flex:1;min-width:0;height:56px;text-align:center;font-family:var(--head);font-weight:700;font-size:26px}
+.panel{max-height:92dvh;overflow-y:auto}
 
 @media (min-width:900px){
   .t{font-size:44px}
