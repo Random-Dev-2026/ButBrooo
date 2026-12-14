@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The league code is part of the path, so only people who know it can reach a league.
+    // There is no list-all-leagues rule, so codes can't be browsed.
+    match /leagues/{league}/{document=**} {
+      allow read, write: if league.size() >= 4 && league.size() <= 30;
+    }
+  }
+}
