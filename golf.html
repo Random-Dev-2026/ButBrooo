@@ -7,11 +7,12 @@
 <meta name="claude:search" content="A live multiplayer 3D golf party game for phones. Friends join a lobby with a four-letter code, build cartoon golfers, then each picks wild words that reshape the tee box, fairway and green, plus a challenge card like birds or fog that sabotages a rival's shot. Play one or three holes with a swipe-to-swing control while everyone's balls fly live. Bright toy-like 3D look in the style of classic console sports and iMessage party games.">
 <script>
 /* ============================================================
-   STEP 3 OF THE SETUP: paste your two Supabase values below,
-   keeping the quote marks around each one.
+   SETUP: paste your Firebase Realtime Database URL between the
+   quote marks below. It looks like one of these:
+     https://your-project-default-rtdb.firebaseio.com
+     https://your-project-default-rtdb.europe-west1.firebasedatabase.app
    ============================================================ */
-window.TEE_PARTY_SUPABASE_URL = "PASTE-YOUR-PROJECT-URL-HERE";
-window.TEE_PARTY_SUPABASE_KEY = "PASTE-YOUR-PUBLISHABLE-KEY-HERE";
+window.TEE_PARTY_DATABASE_URL = "PASTE-YOUR-DATABASE-URL-HERE";
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -288,7 +289,8 @@ claude-share,claude-people{--claude-font-family:Nunito,system-ui,sans-serif;--cl
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-database-compat.js"></script>
 <script>
 {
 /* =================== helpers =================== */
@@ -773,37 +775,39 @@ const sfx={whoosh:()=>noise(.25,900,.35,.7),hit:p=>{tone(1250,.08,'triangle',.35
 let uid=ls.get('tp.uid');if(!uid){uid=Math.random().toString(36).slice(2,12);ls.set('tp.uid',uid)}
 let myLook=ls.get('tp.me');
 const Net={room:null,ready:false,g:null,local:false,code:null,mine:{},G:null,known:{},hostSince:0,missingSince:0,joinT:0,lastSent:0};
-/* Live rooms over Supabase Realtime presence: each phone shares one small state object */
-let SB=null;
-function sbRoom(name){
+/* Live rooms over Firebase Realtime Database: each phone keeps one small node, removed when it disconnects */
+let FDB=null;
+function fbRoom(name){
   const key=Math.random().toString(36).slice(2,12);
-  const ch=SB.channel('teeparty-'+name,{config:{presence:{key}}});
-  let mine={},subbed=false,closed=false,timer=null,lastSend=0;const subs=[],errs=[],stamp={};let snap=Object.freeze([]);
-  const meEntry=()=>({peer:key,isMe:true,sameTab:true,kind:'viewer',by:null,guest:false,presence:{...mine},updatedAt:Date.now()});
-  const rebuild=()=>{let st={};try{st=ch.presenceState()}catch(e){}const list=[];
-    for(const k in st){const arr=st[k];if(!Array.isArray(arr)||!arr.length)continue;const p={...arr[arr.length-1]};delete p.presence_ref;const js=JSON.stringify(p);if(!stamp[k]||stamp[k].js!==js)stamp[k]={js,t:Date.now()};
-      list.push({peer:k,isMe:k===key,sameTab:k===key,kind:'viewer',by:null,guest:false,presence:p,updatedAt:stamp[k].t})}
-    if(!list.some(p=>p.isMe))list.push(meEntry());snap=Object.freeze(list);
-    subs.forEach(f=>{try{f({peers:snap,joined:[],left:[],updated:[]})}catch(e){console.error(e)}})};
-  ch.on('presence',{event:'sync'},rebuild);
-  const flush=()=>{timer=null;if(!subbed||closed)return;lastSend=Date.now();ch.track(mine).catch(()=>{})};
-  const schedule=()=>{if(!timer)timer=setTimeout(flush,Math.max(0,220-(Date.now()-lastSend)))};
-  ch.subscribe((status,err)=>{if(status==='SUBSCRIBED'){subbed=true;flush()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){subbed=false;errs.forEach(f=>{try{f({code:'upstream_error',message:String(err||status)})}catch(e){}})}});
+  const roomRef=FDB.ref('teeparty/rooms/'+name),meRef=roomRef.child(key);
+  let mine={},closed=false,timer=null,lastSend=0,live=false;const subs=[],errs=[],stamp={};let snap=Object.freeze([]);
+  const emit=()=>subs.forEach(f=>{try{f({peers:snap,joined:[],left:[],updated:[]})}catch(e){console.error(e)}});
+  const onVal=ds=>{const st=ds.val()||{};const list=[];
+    for(const k in st){const p=st[k];if(!p||typeof p!=='object')continue;const js=JSON.stringify(p);if(!stamp[k]||stamp[k].js!==js)stamp[k]={js,t:Date.now()};list.push({peer:k,isMe:k===key,sameTab:k===key,kind:'viewer',by:null,guest:false,presence:p,updatedAt:stamp[k].t})}
+    if(!list.some(p=>p.isMe))list.push({peer:key,isMe:true,sameTab:true,kind:'viewer',by:null,guest:false,presence:{...mine},updatedAt:Date.now()});
+    snap=Object.freeze(list);emit()};
+  const onErr=e=>errs.forEach(f=>{try{f({code:'upstream_error',message:String(e&&e.message||e)})}catch(x){}});
+  roomRef.on('value',onVal,onErr);
+  const write=()=>{timer=null;if(closed||!live)return;lastSend=Date.now();const clean=JSON.parse(JSON.stringify(mine));const has=Object.keys(clean).length>0;(has?meRef.set(clean):meRef.remove()).catch(onErr)};
+  const schedule=()=>{if(!timer)timer=setTimeout(write,Math.max(0,200-(Date.now()-lastSend)))};
+  const connRef=FDB.ref('.info/connected');
+  const onConn=ds=>{if(closed)return;live=ds.val()===true;if(live){meRef.onDisconnect().remove().catch(()=>{});write()}};
+  connRef.on('value',onConn);
   return{name,
     presence:async patch=>{for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}schedule()},
     peers:()=>snap,
     onPeers:(f,e)=>{subs.push(f);if(e)errs.push(e);setTimeout(()=>f({peers:snap,joined:snap,left:[],updated:[]}));return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
-    connected:()=>subbed,
-    leave:async()=>{closed=true;clearTimeout(timer);try{await ch.untrack()}catch(e){}try{SB.removeChannel(ch)}catch(e){}},
-    join:async n=>sbRoom(n)};
+    connected:()=>live,
+    leave:async()=>{closed=true;clearTimeout(timer);roomRef.off('value',onVal);connRef.off('value',onConn);try{await meRef.onDisconnect().cancel()}catch(e){}try{await meRef.remove()}catch(e){}},
+    join:async n=>fbRoom(n)};
 }
-const sbURL=String(window.TEE_PARTY_SUPABASE_URL||'').trim(),sbKEY=String(window.TEE_PARTY_SUPABASE_KEY||'').trim();
+const fbURL=String(window.TEE_PARTY_DATABASE_URL||'').trim().replace(/\/+$/,'');
 async function netInit(){
   let room=null;
-  if(/^https:\/\/[^/]+\.supabase\.co\/?$/.test(sbURL)&&sbKEY.length>20&&!/PASTE/.test(sbKEY)&&window.supabase?.createClient){
-    try{SB=window.supabase.createClient(sbURL.replace(/\/$/,''),sbKEY,{auth:{persistSession:false,autoRefreshToken:false}});room=sbRoom('lobby')}catch(e){room=null}
+  if(/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(fbURL)&&window.firebase?.initializeApp){
+    try{const app=window.firebase.initializeApp({databaseURL:fbURL});FDB=app.database();room=fbRoom('lobby')}catch(e){console.error(e);room=null}
   }
-  if(!room){setNetStat(false,/PASTE/.test(sbURL+sbKEY)?'Online play is not set up yet: add your Supabase details to this file. Practice solo works.':'Could not reach online play. Practice solo works.');return}
+  if(!room){setNetStat(false,/PASTE/.test(fbURL)||!fbURL?'Online play is not set up yet: add your Firebase database URL to this file. Practice solo works.':'Could not reach online play. Check the database URL in this file. Practice solo works.');return}
   Net.room=room;Net.ready=true;setNetStat(true,'Online · ready to host or join');tryAutoJoin();
   try{room.onPeers(()=>{if(mode==='menu')renderOpenGames()},()=>setNetStat(false,'Online play disconnected. Practice solo works.'))}catch(e){}
 }
@@ -872,7 +876,7 @@ function sync(){
   const st=roomState();Net.state=st;
   let best=null,bid=null;
   for(const id in st){const G=st[id].G;if(G&&typeof G==='object'&&G.code===Net.code&&(!best||G.ep>best.ep||(G.ep===best.ep&&id<bid))){best=G;bid=id}}
-  if(best){Net.G=best;Net.hostId=bid;Net.missingSince=0}
+  if(best){Net.G=fixG(best);Net.hostId=bid;Net.missingSince=0}
   else if(Net.G){ // host vanished: the first remaining roster member takes over
     if(!Net.missingSince)Net.missingSince=Date.now();
     const order=(Net.G.ro?.length?[...Net.G.ro]:Object.keys(st).sort()).filter(id=>st[id]);
@@ -886,6 +890,9 @@ function sync(){
   advertise();
   route();
 }
+function fixG(G){const arr=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v).sort((a,b)=>a-b).map(k=>v[k]):[];
+  const dt={};const D=G.dt||{};for(const k in D)if(D[k])dt[k]=arr(D[k]).map(arr);
+  return{...G,ro:arr(G.ro),pars:arr(G.pars).length?arr(G.pars):[4,4,4],sd:arr(G.sd),nm:G.nm||{},dt,sc:G.sc||{},force:G.force||null}}
 function hostSet(fn){const G=JSON.parse(JSON.stringify(Net.G));fn(G);G.ep=(Net.G.ep||0)+1;setP({G})}
 let hostTimer=null;
 function hostDuties(st){
